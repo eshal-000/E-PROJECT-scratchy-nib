@@ -1,0 +1,2528 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Features - Scratchy Nib Calligraphy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@400;700&family=Parisienne&family=Allura&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root{
+      --primary:#bd8740; 
+      --secondary:#1F2841; 
+      --bg:#f7f6f3;
+      --card:#fff;
+      --muted:#666;
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    :root {
+      --primary: #bd8740;
+      --secondary: #1F2841;
+      --background: #EDF2F8;
+      --accent: #8B4513;
+      --light: #FFFFFF;
+      --shadow: rgba(0, 0, 0, 0.1);
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: var(--background);
+      color: var(--secondary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--background);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 10px;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 30px;
+      background-color: #ffffff; 
+      border-bottom: 1px solid #ddd;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      min-height: 50px;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+      font-family: 'Great Vibes', cursive; 
+      color: #8B4513;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .logo i {
+      font-size: 1.8rem;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+    }
+
+    .nav-links li {
+      margin: 0 15px;
+      position: relative;
+    }
+
+    .nav-links li a {
+      text-decoration: none;
+      color: #001b3a; 
+      font-weight: 500;
+      position: relative;
+      padding: 8px 0;
+      transition: color 0.3s;
+      font-size: 1rem;
+    }
+
+    .nav-links li a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: #8B4513;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links li a:hover::after {
+      width: 100%; 
+    }
+
+    .nav-links li a:hover {
+      color: #8B4513;
+    }
+
+    .search-box {
+      background: #f5f5f5;
+      border-radius: 25px;
+      padding: 8px 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .search-box:hover {
+      background: #eeeeee;
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      padding: 5px 10px;
+      border-radius: 20px;
+      background: transparent;
+      width: 180px;
+      color: #001b3a;
+      font-size: 0.9rem;
+    }
+
+    .search-box i {
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, rgba(189, 135, 64, 0.1) 0%, rgba(31, 40, 65, 0.1) 100%);
+      padding: 80px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="%23bd8740" opacity="0.05"/></svg>');
+      background-size: cover;
+      z-index: 0;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4rem;
+      color: var(--secondary);
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--secondary);
+      opacity: 0.8;
+      margin-bottom: 30px;
+    }
+
+    /* Section Styles */
+    .section {
+      padding: 80px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+      position: relative;
+    }
+
+    .section-title h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3rem;
+      color: var(--secondary);
+      display: inline-block;
+    }
+
+    .section-title h2::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 3px;
+      background: var(--primary);
+      margin: 15px auto;
+      border-radius: 2px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 50px;
+      font-size: 1.1rem;
+      color: var(--secondary);
+      opacity: 0.8;
+    }
+
+    /* Digital & Print Options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .option-card {
+      background: var(--card);
+      border-radius: 15px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .option-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .option-icon {
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    .option-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: var(--secondary);
+    }
+
+    .option-card p {
+      color: var(--secondary);
+      opacity: 0.8;
+    }
+
+    /* Tools & Materials */
+    .tools {
+      background: linear-gradient(135deg, rgba(189, 135, 64, 0.05) 0%, rgba(31, 40, 65, 0.05) 100%);
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .tool-card {
+      background: var(--card);
+      border-radius: 15px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .tool-icon {
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    .tool-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: var(--secondary);
+    }
+
+    .tool-card p {
+      color: var(--secondary);
+      opacity: 0.8;
+    }
+
+    /* Learning Corner */
+    .learning-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .learning-card {
+      background: var(--card);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .learning-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .learning-image {
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .learning-content {
+      padding: 25px;
+    }
+
+    .learning-content h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      color: var(--secondary);
+    }
+
+    .learning-content p {
+      color: var(--secondary);
+      opacity: 0.8;
+      margin-bottom: 15px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn:hover {
+      background: #a87636;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(189, 135, 64, 0.3);
+    }
+
+    /* Customer Experience */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .testimonial-card {
+      background: var(--card);
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .testimonial-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .testimonial-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin-right: 15px;
+    }
+
+    .testimonial-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .testimonial-info h4 {
+      font-size: 1.2rem;
+      margin-bottom: 5px;
+      color: var(--secondary);
+    }
+
+    .testimonial-info p {
+      color: var(--secondary);
+      opacity: 0.7;
+      font-size: 0.9rem;
+    }
+
+    .testimonial-rating {
+      color: var(--primary);
+      margin-bottom: 15px;
+    }
+
+    .testimonial-text {
+      color: var(--secondary);
+      opacity: 0.8;
+      font-style: italic;
+    }
+
+    /* Easy Ordering Process */
+    .process {
+      background: linear-gradient(135deg, rgba(189, 135, 64, 0.05) 0%, rgba(31, 40, 65, 0.05) 100%);
+    }
+
+    .process-steps {
+      display: flex;
+      justify-content: space-between;
+      max-width: 1000px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--primary);
+      opacity: 0.3;
+    }
+
+    .process-step {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      padding: 0 15px;
+    }
+
+    .step-number {
+      width: 80px;
+      height: 80px;
+      background: var(--primary);
+      color: var(--light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin: 0 auto 20px;
+    }
+
+    .process-step h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: var(--secondary);
+    }
+
+    .process-step p {
+      color: var(--secondary);
+      opacity: 0.8;
+    }
+
+    /* Community & Events */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .event-card {
+      background: var(--card);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .event-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .event-image {
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .event-content {
+      padding: 25px;
+    }
+
+    .event-content h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      color: var(--secondary);
+    }
+
+    .event-date {
+      display: inline-block;
+      background: rgba(189, 135, 64, 0.1);
+      color: var(--primary);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-bottom: 15px;
+    }
+
+    .event-content p {
+      color: var(--secondary);
+      opacity: 0.8;
+      margin-bottom: 15px;
+    }
+
+    .artists {
+      background: linear-gradient(135deg, rgba(189, 135, 64, 0.05) 0%, rgba(31, 40, 65, 0.05) 100%);
+    }
+
+    .artists-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .artist-card {
+      background: var(--card);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .artist-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .artist-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 20px;
+      border: 3px solid var(--primary);
+    }
+
+    .artist-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .artist-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      color: var(--secondary);
+    }
+
+    .artist-specialty {
+      color: var(--primary);
+      font-weight: 500;
+      margin-bottom: 15px;
+    }
+
+    .artist-bio {
+      color: var(--secondary);
+      opacity: 0.8;
+      margin-bottom: 20px;
+    }
+
+    .artist-contact {
+      margin-bottom: 20px;
+    }
+
+    .artist-contact p {
+      color: var(--secondary);
+      opacity: 0.8;
+      margin-bottom: 5px;
+    }
+
+    .artist-social {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .artist-social a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(189, 135, 64, 0.1);
+      color: var(--primary);
+      border-radius: 50%;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .artist-social a:hover {
+      background: var(--primary);
+      color: var(--light);
+      transform: translateY(-3px);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .skill-tag {
+      background: rgba(189, 135, 64, 0.1);
+      color: var(--primary);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .profile-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.4);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px; 
+      z-index: 1001;
+    }
+    
+    .profile-modal.open {
+      display: flex; 
+      animation: fadeIn 0.3s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    .profile-panel {
+      background: var(--card);
+      width: 900px;
+      max-width: 100%;
+      border-radius: 12px;
+      padding: 30px;
+      animation: slideUp 0.4s ease; 
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 28px;
+      font-weight: bold;
+      color: #777;
+      cursor: pointer;
+      transition: color 0.3s;
+      z-index: 10;
+      background: none;
+      border: none;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+    
+    .close-btn:hover {
+      color: #e74c3c;
+      background: rgba(0,0,0,0.05);
+    }
+    
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+    
+    .profile-avatar {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid var(--primary);
+    }
+    
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .profile-info h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      color: var(--secondary);
+    }
+    
+    .profile-specialty {
+      font-size: 1.2rem;
+      color: var(--primary);
+      margin-bottom: 15px;
+      font-weight: 500;
+    }
+    
+    .profile-bio {
+      color: var(--secondary);
+      opacity: 0.8;
+      margin-bottom: 20px;
+    }
+    
+    .profile-contact {
+      margin-bottom: 20px;
+    }
+    
+    .profile-contact p {
+      color: var(--secondary);
+      opacity: 0.8;
+      margin-bottom: 5px;
+    }
+    
+    .profile-social {
+      display: flex;
+      gap: 15px;
+    }
+    
+    .profile-social a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(189, 135, 64, 0.1);
+      color: var(--primary);
+      border-radius: 50%;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    
+    .profile-social a:hover {
+      background: var(--primary);
+      color: var(--light);
+      transform: translateY(-3px);
+    }
+    
+    .profile-skills {
+      margin-bottom: 30px;
+    }
+    
+    .profile-skills h3 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: var(--secondary);
+    }
+    
+    .profile-portfolio {
+      margin-top: 30px;
+    }
+    
+    .profile-portfolio h3 {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      color: var(--secondary);
+    }
+    
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 15px;
+    }
+    
+    .portfolio-item {
+      border-radius: 8px;
+      overflow: hidden;
+      height: 200px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+    
+    .portfolio-item:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+    
+    .portfolio-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  .container {
+      max-width: 1100px;
+      margin: 32px auto;
+      padding: 20px;
+    }
+    
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    
+    h1 {
+      margin: 0;
+      font-size: 20px; 
+      font-family: 'Great Vibes', cursive;
+    }
+    
+    .controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+    }
+    
+    .btn:hover {
+      transform: translateY(-2px); 
+      box-shadow: 0 4px 12px rgba(189, 135, 64, 0.3);
+    }
+    
+    .btn.ghost {
+      background: transparent;
+      color: var(--secondary);
+      border: 1px solid rgba(31,40,65,.08);
+    }
+    
+    .btn.ghost:hover {
+      background: rgba(189, 135, 64, 0.1);
+    }
+    
+    .filters {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    
+    .filters button {
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(31,40,65,.06);
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .filters button:hover {
+      background: var(--primary); 
+      color: white;
+    }
+    
+    .filters button.active {
+      background: var(--primary); 
+      color: white;
+    }
+    
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    
+    .card {
+      background: var(--card);
+      padding: 12px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(31,40,65,.06);
+      transition: all 0.3s ease; 
+      opacity: 0; 
+      transform: translateY(20px);
+    }
+    
+    .card.visible {
+      opacity: 1; 
+      transform: translateY(0);
+    }
+    
+    .card:hover {
+      transform: translateY(-5px); 
+      box-shadow: 0 10px 25px rgba(31,40,65,.12);
+    }
+    
+    .thumb {
+      height: 160px;
+      border-radius: 8px;
+      background-size: cover;
+      background-position: center;
+      margin-bottom: 8px; 
+      transition: all 0.3s ease;
+    }
+    
+    .card:hover .thumb {
+      transform: scale(1.03);
+    }
+    
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .price {
+      font-weight: 700;
+      color: var(--primary);
+    }
+    
+    .small {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Modal / product detail */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.4);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px; 
+      z-index: 1001;
+    }
+    
+    .modal.open {
+      display: flex; 
+      animation: fadeIn 0.3s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    .panel {
+      background: var(--card);
+      width: 900px;
+      max-width: 100%;
+      border-radius: 12px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px; 
+      animation: slideUp 0.4s ease; 
+      position: relative;
+    }
+    
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    
+    /* CLOSE BUTTON FOR ALL MODALS */
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 28px;
+      font-weight: bold;
+      color: #777;
+      cursor: pointer;
+      transition: color 0.3s;
+      z-index: 10;
+      background: none;
+      border: none;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+    
+    .close-btn:hover {
+      color: #e74c3c;
+      background: rgba(0,0,0,0.05);
+    }
+    
+    .zoom {
+      width: 100%;
+      height: 420px;
+      border-radius: 8px;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      border: 1px solid #eee; 
+      transition: all 0.3s ease;
+    }
+    
+    .thumbs {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    
+    .thumbs img {
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 1px solid #eee; 
+      transition: all 0.3s ease;
+    }
+    
+    .thumbs img:hover {
+      transform: scale(1.1); 
+      border-color: var(--primary);
+    }
+    
+    .info h2 {
+      margin: 0 0 6px 0;
+    }
+    
+    .info .muted {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    
+    .review {
+      background: #fafafa;
+      padding: 8px;
+      border-radius: 8px;
+      margin-top: 8px; 
+      animation: fadeIn 0.5s ease;
+    }
+    
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Cart drawer */
+    .cart-drawer {
+      position: fixed;
+      right: 18px;
+      top: 18px;
+      background: var(--card);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 12px 30px rgba(31,40,65,.12);
+      min-width: 260px; 
+      z-index: 1000; 
+      animation: slideIn 0.3s ease;
+    }
+    
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    
+    .cart-items {
+      max-height: 300px;
+      overflow: auto;
+    }
+    
+    .cart-item {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px;
+      border-radius: 8px; 
+      transition: all 0.3s ease;
+    }
+    
+    .cart-item:hover {
+      background: rgba(189, 135, 64, 0.05);
+    }
+    
+    .cart-item img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+    
+    .small-muted {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* account panel */
+    .account {
+      background: var(--card);
+      padding: 12px;
+      border-radius: 12px;
+    }
+    
+    .field {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 8px;
+    }
+    
+    input, select, textarea {
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #e7e7e7; 
+      transition: all 0.3s ease;
+    }
+    
+    input:focus, select:focus, textarea:focus {
+      outline: none; 
+      border-color: var(--primary); 
+      box-shadow: 0 0 0 2px rgba(189, 135, 64, 0.1);
+    }
+    
+    .flex {
+      display: flex;
+      gap: 8px;
+    }
+
+    footer {
+      background: linear-gradient(135deg, var(--secondary) 0%, #2a3655 100%);
+      color: var(--light);
+      padding: 4rem 5% 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="%23bd8740" opacity="0.05"/></svg>');
+      background-size: cover;
+      z-index: 0;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-section h3 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      color: var(--primary);
+      position: relative;
+      display: inline-block;
+    }
+
+    .footer-section h3::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 50px;
+      height: 2px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+
+    .footer-section p {
+      margin-bottom: 1.5rem;
+      opacity: 0.8;
+      line-height: 1.7;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-links a {
+      color: var(--light);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      opacity: 0.8;
+      display: flex;
+      align-items: center;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+      opacity: 1;
+      transform: translateX(5px);
+    }
+
+    .footer-links a i {
+      margin-right: 10px;
+      font-size: 0.9rem;
+      width: 20px;
+      text-align: center;
+    }
+
+    .contact-info {
+      list-style: none;
+    }
+
+    .contact-info li {
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .contact-info i {
+      color: var(--primary);
+      margin-right: 12px;
+      font-size: 1.1rem;
+      margin-top: 3px;
+    }
+
+    .contact-info span {
+      opacity: 0.8;
+      line-height: 1.6;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      color: var(--light);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .social-links a:hover {
+      background: var(--primary);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(189, 135, 64, 0.3);
+    }
+
+    .newsletter-form {
+      display: flex;
+      margin-top: 1.5rem;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      padding: 0.8rem 1rem;
+      border: none;
+      border-radius: 4px 0 0 4px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--light);
+      outline: none;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .newsletter-form input::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .newsletter-form button {
+      padding: 0 1.2rem;
+      background: var(--primary);
+      color: var(--light);
+      border: none;
+      border-radius: 0 4px 4px 0;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .newsletter-form button:hover {
+      background: #a87636;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-bottom p {
+      opacity: 0.7;
+      font-size: 0.9rem;
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-bottom-links a {
+      color: var(--light);
+      text-decoration: none;
+      opacity: 0.7;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+
+    .footer-bottom-links a:hover {
+      opacity: 1;
+      color: var(--primary);
+    }
+
+    @media (max-width: 992px) {
+      .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+        min-height: auto;
+      }
+      
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      .nav-links li {
+        margin: 5px 10px;
+      }
+      
+      .search-box {
+        margin-top: 10px;
+      }
+      
+      .process-steps {
+        flex-direction: column;
+        gap: 40px;
+      }
+      
+      .process-steps::before {
+        display: none;
+      }
+      
+      .profile-header {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 3rem;
+      }
+      
+      .section-title h2 {
+        font-size: 2.5rem;
+      }
+      
+      .footer-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      
+      .footer-section {
+        text-align: center;
+      }
+      
+      .footer-section h3::after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      
+      .social-links {
+        justify-content: center;
+      }
+      
+      .footer-bottom {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo {
+        font-size: 1.8rem;
+      }
+      
+      .nav-links li a {
+        font-size: 0.9rem;
+      }
+      
+      .search-box input {
+        width: 140px;
+      }
+      
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .section {
+        padding: 60px 20px;
+      }
+      
+      footer {
+        padding: 3rem 5% 1.5rem;
+      }
+      
+      .footer-container {
+        gap: 1.5rem;
+      }
+      
+      .newsletter-form {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      
+      .newsletter-form input,
+      .newsletter-form button {
+        border-radius: 4px;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <i class="fas fa-pen-nib"></i> Scratchy Nib
+    </div>
+    <ul class="nav-links">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="feature.html" class="active">Features</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="Search...">
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Our Features</h1>
+      <p>Discover the artistry, craftsmanship, and unique offerings that make Scratchy Nib your premier destination for calligraphy</p>
+    </div>
+  </section>
+
+<div class="container">
+    <header>
+      <h1>Scratchy Nib — Calligraphy Art Shop</h1>
+      <div class="controls">
+        <button class="btn" id="open-account">Account</button>
+        <button class="btn ghost" id="toggle-favorites">Favorites ❤️ (<span id="fav-count">0</span>)</button>
+        <button class="btn" id="open-cart">Cart 🛒 (<span id="cart-count">0</span>)</button>
+      </div>
+    </header>
+
+    <div>
+      <div class="filters" id="filters">
+        <button data-filter="all" class="active">All</button>
+        <button data-filter="framed">Framed Art</button>
+        <button data-filter="custom">Custom Pieces</button>
+        <button data-filter="digital">Digital Files</button>
+      </div>
+    </div>
+
+    <section class="grid" id="products"></section>
+
+    <div class="modal" id="product-modal">
+      <div class="panel" role="dialog" aria-modal="true">
+        <button class="close-btn" aria-label="Close modal">&times;</button>
+        <div>
+          <div id="zoom" class="zoom"></div>
+          <div class="thumbs" id="thumbs"></div>
+        </div>
+        <div class="info">
+          <h2 id="p-title">Title</h2>
+          <div class="muted" id="p-material">Material</div>
+          <div style="margin:12px 0"><span class="price" id="p-price">$0</span></div>
+          <p id="p-desc">Long description goes here.</p>
+
+          <div style="margin-top:10px">
+            <button class="btn cart-btn" id="add-to-cart">Add to cart</button>
+            <button class="btn ghost" id="toggle-fav-modal">♡ Favorite</button>
+          </div>
+
+          <div style="margin-top:12px">
+            <strong>Reviews</strong>
+            <div id="reviews"></div>
+            <div style="margin-top:8px" class="review">
+              <input id="review-text" placeholder="Write a short review" style="width:100%;padding:8px;border-radius:6px;border:1px solid #eee" />
+              <div style="display:flex;justify-content:flex-end;margin-top:6px"><button class="btn ghost" id="submit-review">Submit</button></div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px" class="small-muted">Material & care: <span id="p-care">—</span></div>
+          <div style="margin-top:8px" class="small-muted">SKU: <span id="p-sku">000</span></div>
+          <div style="margin-top:12px" class="small-muted">Share: <button class="btn ghost" id="share-btn">Copy link</button></div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-drawer" id="cart-drawer" style="display:none">
+      <button class="close-btn" aria-label="Close cart" style="top: 8px; right: 8px; font-size: 20px;">&times;</button>
+      <strong>Cart</strong>
+      <div class="cart-items" id="cart-items"></div>
+      <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
+        <div>Total: <strong id="cart-total">$0</strong></div>
+        <button class="btn" id="checkout">Checkout</button>
+      </div>
+      <div style="margin-top:8px;text-align:center"><small class="small-muted">Demo checkout saves to "orders"</small></div>
+    </div>
+
+    <div class="modal" id="account-modal">
+      <div class="panel" style="max-width:720px;grid-template-columns:1fr">
+        <button class="close-btn" aria-label="Close account modal">&times;</button>
+        <div class="account">
+          <h3>Account</h3>
+          <div class="field"><label>Name</label><input id="acc-name" placeholder="Your name" /></div>
+          <div class="field"><label>Email</label><input id="acc-email" placeholder="email@example.com" /></div>
+          <div class="field"><label>Shipping address</label><textarea id="acc-address" rows="3" placeholder="Address, city, ZIP"></textarea></div>
+          <div class="flex"><button class="btn" id="save-account">Save</button><button class="btn ghost" id="close-account">Close</button></div>
+          <div style="margin-top:12px"><strong>Orders</strong><div id="orders-list" class="small-muted"></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+
+  <section class="section artists">
+    <div class="section-title">
+      <h2>Our Artists</h2>
+    </div>
+    <p class="section-subtitle">Meet the talented calligraphers behind Scratchy Nib</p>
+    
+    <div class="artists-grid">
+      <div class="artist-card">
+        <div class="artist-avatar">
+          <img src="images/esh.png" alt="Eshal Noor">
+        </div>
+        <h3>Eshal Noor</h3>
+        <p class="artist-specialty">Urdu Naskh Specialist</p>
+        <p class="artist-bio">With over 10 years of experience, Eshal specializes in traditional Urdu scripts with a modern touch.</p>
+        <div class="artist-contact">
+          <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+        </div>
+        <div class="artist-social">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin-in"></i></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">🖋️ Thuluth</span>
+          <span class="skill-tag">🪶 Naskh</span>
+        </div>
+        <button class="btn" style="margin-top: 15px;" onclick="openProfileModal('eshal')">View Portfolio</button>
+      </div>
+      
+      <div class="artist-card">
+        <div class="artist-avatar">
+          <img src="images/mar.png" alt="Maria Tahir">
+        </div>
+        <h3>Maria Tahir</h3>
+        <p class="artist-specialty">Modern English Brush Calligraphy</p>
+        <p class="artist-bio">Maria brings a contemporary flair to traditional techniques, creating vibrant, expressive pieces.</p>
+        <div class="artist-contact">
+          <p><i class="fas fa-phone"></i> +1 (555) 234-5678</p>
+        </div>
+        <div class="artist-social">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin-in"></i></i></a>
+          <a href="#"><i class="fab fa-pinterest"></i></a>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">🎨 Modern Script</span>
+          <span class="skill-tag">🖌️ Brush Lettering</span>
+        </div>
+        <button class="btn" style="margin-top: 15px;" onclick="openProfileModal('maria')">View Portfolio</button>
+      </div>
+      
+      <div class="artist-card">
+        <div class="artist-avatar">
+          <img src="images/wir.png" alt="Wirsha Akhtar">
+        </div>
+        <h3>Wirsha Akhtar</h3>
+        <p class="artist-specialty">Arabic Thuluth & Diwani</p>
+        <p class="artist-bio">Trained in traditional Arabic calligraphy, Wirsha creates intricate pieces with historical accuracy.</p>
+        <div class="artist-contact">
+          <p><i class="fas fa-phone"></i> +1 (555) 345-6789</p>
+        </div>
+        <div class="artist-social">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin-in"></i></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">🖋️ Thuluth</span>
+          <span class="skill-tag">📜 Diwani</span>
+        </div>
+        <button class="btn" style="margin-top: 15px;" onclick="openProfileModal('wirsha')">View Portfolio</button>
+      </div>
+      
+      <div class="artist-card">
+        <div class="artist-avatar">
+          <img src="images/aim.png" alt="Aiman Shaikh">
+        </div>
+        <h3>Aiman Shaikh</h3>
+        <p class="artist-specialty">Gothic & Western Calligraphy</p>
+        <p class="artist-bio">Aiman specializes in Western scripts, bringing historical techniques to contemporary projects.</p>
+        <div class="artist-contact">
+          <p><i class="fas fa-phone"></i> +1 (555) 456-7890</p>
+        </div>
+        <div class="artist-social">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin-in"></i></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">🏰 Gothic</span>
+          <span class="skill-tag">✒️ Copperplate</span>
+        </div>
+        <button class="btn" style="margin-top: 15px;" onclick="openProfileModal('aiman')">View Portfolio</button>
+      </div>
+      
+      <div class="artist-card">
+        <div class="artist-avatar">
+          <img src="images/hass.png" alt="Hassan Ali">
+        </div>
+        <h3>Hassan Ali</h3>
+        <p class="artist-specialty">Digital Calligraphy & Logo Design</p>
+        <p class="artist-bio">Hassan bridges traditional calligraphy with digital media, creating versatile designs for modern applications.</p>
+        <div class="artist-contact">
+          <p><i class="fas fa-phone"></i> +1 (555) 567-8901</p>
+        </div>
+        <div class="artist-social">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin-in"></i></i></a>
+          <a href="#"><i class="fab fa-dribbble"></i></a>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">💻 Digital</span>
+          <span class="skill-tag">🎨 Logo Design</span>
+        </div>
+        <button class="btn" style="margin-top: 15px;" onclick="openProfileModal('hassan')">View Portfolio</button>
+      </div>
+      
+      <div class="artist-card">
+        <div class="artist-avatar">
+          <img src="images/abd.png" alt="Abdullah Farooq">
+        </div>
+        <h3>Abdullah Farooq</h3>
+        <p class="artist-specialty">Kufic & Geometric Calligraphy</p>
+        <p class="artist-bio">Abdullah specializes in the ancient Kufic script and creates stunning geometric calligraphy compositions.</p>
+        <div class="artist-contact">
+          <p><i class="fas fa-phone"></i> +1 (555) 678-9012</p>
+        </div>
+        <div class="artist-social">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin-in"></i></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">🔷 Kufic</span>
+          <span class="skill-tag">📐 Geometric</span>
+        </div>
+        <button class="btn" style="margin-top: 15px;" onclick="openProfileModal('abdullah')">View Portfolio</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="profile-modal" id="profile-modal">
+    <div class="profile-panel" role="dialog" aria-modal="true">
+      <button class="close-btn" aria-label="Close modal" onclick="closeProfileModal()">&times;</button>
+      <div id="profile-content">
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-title">
+      <h2>Delivery Options</h2>
+    </div>
+    
+    <div class="options-grid">
+      <div class="option-card">
+        <div class="option-icon">
+          <i class="fas fa-file-download"></i>
+        </div>
+        <h3>Digital Files</h3>
+        <p>High-resolution PNG, PDF, and SVG files for personal or commercial use. Instant download available.</p>
+      </div>
+      
+      <div class="option-card">
+        <div class="option-icon">
+          <i class="fas fa-print"></i>
+        </div>
+        <h3>Printed Art</h3>
+        <p>Premium quality prints on archival paper with various framing options to suit your space.</p>
+      </div>
+      
+      <div class="option-card">
+        <div class="option-icon">
+          <i class="fas fa-gift"></i>
+        </div>
+        <h3>Gift Ready</h3>
+        <p>Beautifully packaged artwork, perfect for gifting. We can even include a personalized message.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section tools">
+    <div class="section-title">
+      <h2>Crafted with Precision</h2>
+    </div>
+    <p class="section-subtitle">We use only the finest tools and materials to ensure the highest quality in every piece</p>
+    
+    <div class="tools-grid">
+      <div class="tool-card">
+        <div class="tool-icon">
+          <i class="fas fa-pen-nib"></i>
+        </div>
+        <h3>Scratchy Nibs</h3>
+        <p>Hand-selected nibs that provide the perfect balance of flexibility and control for intricate details.</p>
+      </div>
+      
+      <div class="tool-card">
+        <div class="tool-icon">
+          <i class="fas fa-tint"></i>
+        </div>
+        <h3>Premium Inks</h3>
+        <p>Archival-quality inks that maintain their vibrancy and resist fading over time.</p>
+      </div>
+      
+      <div class="tool-card">
+        <div class="tool-icon">
+          <i class="fas fa-file-alt"></i>
+        </div>
+        <h3>Specialty Papers</h3>
+        <p>Handmade and archival papers selected for their texture, weight, and ability to hold ink beautifully.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">
+      <h2>Learning Corner</h2>
+    </div>
+    <p class="section-subtitle">Begin your calligraphy journey with our expert tutorials and resources</p>
+    
+    <div class="learning-grid">
+      <div class="learning-card">
+        <div class="learning-image" style="background-image: url('images/banner.jpg')"></div>
+        <div class="learning-content">
+          <h3>Beginner's Guide</h3>
+          <p>Learn the fundamentals of calligraphy with our step-by-step tutorial for absolute beginners.</p>
+          <a href="#" class="btn">Start Learning</a>
+        </div>
+      </div>
+      
+      <div class="learning-card">
+        <div class="learning-image" style="background-image: url('images/har.jpg')"></div>
+        <div class="learning-content">
+          <h3>Advanced Techniques</h3>
+          <p>Take your skills to the next level with advanced flourishes, composition, and color theory.</p>
+          <a href="#" class="btn">Explore Techniques</a>
+        </div>
+      </div>
+      
+      <div class="learning-card">
+        <div class="learning-image" style="background-image: url('images/work.png')"></div>
+        <div class="learning-content">
+          <h3>Workshops</h3>
+          <p>Join our live workshops and learn directly from master calligraphers in intimate settings.</p>
+          <a href="#" class="btn">View Schedule</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">
+      <h2>Customer Experience</h2>
+    </div>
+    <p class="section-subtitle">See what our clients have to say about their experience with Scratchy Nib</p>
+    
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-header">
+          <div class="testimonial-avatar">
+            <img src="images/r1.jpg" alt="Sarah Johnson">
+          </div>
+          <div class="testimonial-info">
+            <h4>Sarah Johnson</h4>
+            <p>Wedding Client</p>
+          </div>
+        </div>
+        <div class="testimonial-rating">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <p class="testimonial-text">"The custom wedding invitations were absolutely stunning! Every guest commented on how beautiful they were. The attention to detail was remarkable."</p>
+      </div>
+      
+      <div class="testimonial-card">
+        <div class="testimonial-header">
+          <div class="testimonial-avatar">
+            <img src="images/r2.jpg" alt="Michael Chen">
+          </div>
+          <div class="testimonial-info">
+            <h4>Michael Chen</h4>
+            <p>Business Client</p>
+          </div>
+        </div>
+        <div class="testimonial-rating">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <p class="testimonial-text">"The logo design for my brand exceeded all expectations. The calligraphy added a touch of elegance that sets us apart from competitors."</p>
+      </div>
+      
+      <div class="testimonial-card">
+        <div class="testimonial-header">
+          <div class="testimonial-avatar">
+            <img src="images/r3.jpg" alt="Aisha Rahman">
+          </div>
+          <div class="testimonial-info">
+            <h4>Aisha Rahman</h4>
+            <p>Art Collector</p>
+          </div>
+        </div>
+        <div class="testimonial-rating">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <p class="testimonial-text">"I've purchased several pieces from Scratchy Nib and each one is more beautiful than the last. The artists are incredibly talented and professional."</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section process">
+    <div class="section-title">
+      <h2>Easy Ordering Process</h2>
+    </div>
+    <p class="section-subtitle">Getting your custom calligraphy is simple with our streamlined process</p>
+    
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-number">1</div>
+        <h3>Choose Style</h3>
+        <p>Select from our range of calligraphy styles or discuss a custom approach</p>
+      </div>
+      
+      <div class="process-step">
+        <div class="step-number">2</div>
+        <h3>Customize</h3>
+        <p>Provide your text, preferences, and any special requirements</p>
+      </div>
+      
+      <div class="process-step">
+        <div class="step-number">3</div>
+        <h3>Preview</h3>
+        <p>Review and approve the digital proof before we create the final piece</p>
+      </div>
+      
+      <div class="process-step">
+        <div class="step-number">4</div>
+        <h3>Get Delivered</h3>
+        <p>Receive your beautiful calligraphy art, carefully packaged and ready to display</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">
+      <h2>Community & Events</h2>
+    </div>
+    <p class="section-subtitle">Join us for exhibitions, workshops, and community events</p>
+    
+    <div class="events-grid">
+      <div class="event-card">
+        <div class="event-image" style="background-image: url('images/exh.jpg')"></div>
+        <div class="event-content">
+          <span class="event-date">June 15, 2023</span>
+          <h3>Calligraphy Exhibition</h3>
+          <p>Join us for our annual exhibition showcasing the finest works from our artists and special guests.</p>
+          <a href="#" class="btn">Learn More</a>
+        </div>
+      </div>
+      
+      <div class="event-card">
+        <div class="event-image" style="background-image: url('images/Workshop.jpg')"></div>
+        <div class="event-content">
+          <span class="event-date">July 22, 2023</span>
+          <h3>Beginner's Workshop</h3>
+          <p>A hands-on workshop for those new to calligraphy. All materials provided in this 3-hour session.</p>
+          <a href="#" class="btn">Register Now</a>
+        </div>
+      </div>
+      
+      <div class="event-card">
+        <div class="event-image" style="background-image: url('images/art.png')"></div>
+        <div class="event-content">
+          <span class="event-date">August 10, 2023</span>
+          <h3>Art Fair Participation</h3>
+          <p>Visit our booth at the Downtown Art Fair featuring live demonstrations and special discounts.</p>
+          <a href="#" class="btn">View Details</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>Scratchy Nib</h3>
+        <p>Where English and Urdu calligraphy merge to create beautiful works of art. Explore the elegance of handwritten scripts.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-pinterest"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="home.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="about.html"><i class="fas fa-chevron-right"></i> About</a></li>
+          <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Gallery</a></li>
+          <li><a href="feature.html"><i class="fas fa-chevron-right"></i> Features</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Contact</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Services</h3>
+        <ul class="footer-links">
+          <li><a href="#"><i class="fas fa-pen-nib"></i> Custom Calligraphy</a></li>
+          <li><a href="#"><i class="fas fa-chalkboard-teacher"></i> Workshop Instruction</a></li>
+          <li><a href="#"><i class="fas fa-laptop"></i> Digital Calligraphy</a></li>
+          <li><a href="#"><i class="fas fa-palette"></i> Commissioned Art</a></li>
+          <li><a href="#"><i class="fas fa-language"></i> Urdu Calligraphy</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <ul class="contact-info">
+          <li>
+            <i class="fas fa-map-marker-alt"></i>
+            <span>123 Calligraphy Lane, Art District<br>Creative City, CC 10101</span>
+          </li>
+          <li>
+            <i class="fas fa-phone"></i>
+            <span>+1 (555) 123-4567</span>
+          </li>
+          <li>
+            <i class="fas fa-envelope"></i>
+            <span>info@scratchynib.com</span>
+          </li>
+        </ul>
+        
+        <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem; font-size: 1.1rem;">Newsletter</h4>
+        <p style="font-size: 0.9rem; margin-bottom: 1rem;">Subscribe for updates and calligraphy tips</p>
+        <form class="newsletter-form">
+          <input type="email" placeholder="Your email address" required>
+          <button type="submit"><i class="fas fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2023 Scratchy Nib | Eng-Urdu Calligraphy. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+
+    const PRODUCTS = [
+      {id:1,title:'Elegant Urdu Calligraphy Frame',type:'framed',price:85,material:'Premium Paper with Gold Leaf',sku:'CAL001',imgs:['images/ele.jpg'],desc:'Beautifully framed Urdu calligraphy piece with traditional motifs and 24k gold leaf accents. Perfect for home or office decor.',reviews:[{txt:'Exquisite craftsmanship!',rating:5}]},
+      {id:2,title:'Custom Name Calligraphy Art',type:'custom',price:65,material:'Handmade Paper with Ink',sku:'CAL102',imgs:['images/cust.jpg'],desc:'Personalized name calligraphy in your choice of English or Urdu script. Each piece is handcrafted to perfection.',reviews:[{txt:'Perfect gift! Beautiful work.',rating:5}]},
+      {id:3,title:'Digital Calligraphy Collection',type:'digital',price:25,material:'Digital Files (PNG, SVG)',sku:'DIG209',imgs:['images/digital1.jpg'],desc:'Collection of 10 high-resolution calligraphy digital files for personal or commercial use. Instant download.',reviews:[{txt:'Great quality files!',rating:4}]},
+      {id:4,title:'Minimalist Calligraphy Print',type:'framed',price:45,material:'Archival Paper with Matte Frame',sku:'CAL011',imgs:['images/mini.jpg'],desc:'Clean and modern calligraphy print featuring inspirational quotes. Available in various sizes and frame options.',reviews:[]},
+      {id:5,title:'Arabic Calligraphy Wall Art',type:'framed',price:95,material:'Canvas with Wooden Frame',sku:'CAL202',imgs:['images/ara.png'],desc:'Stunning Arabic calligraphy on stretched canvas. Features traditional Islamic art patterns and gold accents.',reviews:[{txt:'Absolutely breathtaking!',rating:5}]},
+      {id:6,title:'Custom Wedding Invitation Set',type:'custom',price:120,material:'Premium Cardstock with Envelopes',sku:'WED303',imgs:['images/customw.jpg'],desc:'Complete wedding invitation suite with custom calligraphy. Includes save-the-dates, invites, and thank you cards.',reviews:[{txt:'Made our wedding perfect!',rating:5}]},
+      {id:7,title:'Calligraphy Logo Design',type:'digital',price:150,material:'Vector Files + Commercial License',sku:'LOG404',imgs:['images/logo.jpg'],desc:'Professional calligraphy logo design for your business. Includes multiple file formats and full commercial rights.',reviews:[{txt:'Perfect for my brand!',rating:5}]},
+      {id:8,title:'Personalized Quote Art',type:'custom',price:75,material:'Watercolor Paper with Custom Frame',sku:'QUO505',imgs:['images/pers.jpg'],desc:'Your favorite quote beautifully rendered in calligraphy. Choose your preferred style, color, and framing options.',reviews:[{txt:'Beautiful handwriting!',rating:5}]}
+    ];
+
+    const $ = (sel, root=document) => root.querySelector(sel);
+    const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+
+    function renderProducts(filter='all'){
+      const container = $('#products'); 
+      container.innerHTML='';
+      const list = PRODUCTS.filter(p=>filter==='all'||p.type===filter);
+      
+      $$('#filters button').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      $(`#filters button[data-filter="${filter}"]`).classList.add('active');
+      
+      list.forEach((p, index) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.style.animationDelay = `${index * 0.1}s`;
+        card.innerHTML = `
+          <div class="thumb" style="background-image:url('${p.imgs[0]}')"></div>
+          <div class="meta"><div><strong>${p.title}</strong><div class="small">${p.material}</div></div><div class="price">$${p.price}</div></div>
+          <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center">
+            <button class="btn" data-id="${p.id}" onclick="openModal(${p.id})">View</button>
+            <button class="btn ghost" onclick="toggleFav(${p.id})">♡</button>
+          </div>
+        `;
+        container.appendChild(card);
+        
+        setTimeout(() => {
+          card.classList.add('visible');
+        }, index * 100);
+      });
+    }
+
+    document.getElementById('filters').addEventListener('click', e=>{
+      if(e.target.dataset.filter){ 
+        renderProducts(e.target.dataset.filter);
+      }
+    });
+
+    const modal = $('#product-modal');
+    function openModal(id){
+      const p = PRODUCTS.find(x=>x.id===id); if(!p) return;
+      $('#p-title').textContent = p.title;
+      $('#p-material').textContent = p.material;
+      $('#p-price').textContent = '$'+p.price;
+      $('#p-desc').textContent = p.desc;
+      $('#p-care').textContent = 'Keep away from direct sunlight and moisture. Frame with UV-protective glass recommended.';
+      $('#p-sku').textContent = p.sku;
+      const zoom = $('#zoom'); zoom.style.backgroundImage = `url(${p.imgs[0]})`;
+      const thumbs = $('#thumbs'); thumbs.innerHTML=''; p.imgs.forEach(src=>{
+        const i=document.createElement('img');
+        i.src=src;
+        i.onclick=()=>{
+          zoom.style.backgroundImage=`url(${src})`;
+          $$('.thumbs img').forEach(img => img.style.borderColor = '#eee');
+          i.style.borderColor = 'var(--primary)';
+        };
+        thumbs.appendChild(i);
+      });
+      if(thumbs.firstChild) thumbs.firstChild.style.borderColor = 'var(--primary)';
+      
+      const reviews = $('#reviews'); reviews.innerHTML=''; (p.reviews||[]).forEach(r=>{
+        const d=document.createElement('div');
+        d.className='review';
+        d.textContent=r.txt;
+        reviews.appendChild(d);
+      });
+      
+      $('#add-to-cart').onclick = ()=>{ addToCart(p.id); }
+      $('#submit-review').onclick = ()=>{ 
+        const t=$('#review-text').value.trim(); 
+        if(!t) return alert('Write something.'); 
+        p.reviews = p.reviews||[]; 
+        p.reviews.push({txt:t}); 
+        $('#review-text').value=''; 
+        openModal(id); 
+      }
+      $('#toggle-fav-modal').onclick = ()=> toggleFav(p.id);
+      modal.classList.add('open');
+    }
+    
+    modal.addEventListener('click', e=>{ 
+      if(e.target===modal || e.target.classList.contains('close-btn')) {
+        modal.classList.remove('open'); 
+      }
+    });
+
+    function getFav(){return JSON.parse(localStorage.getItem('fav')||'[]')}
+    function setFav(arr){localStorage.setItem('fav',JSON.stringify(arr));$('#fav-count').textContent = arr.length}
+    function toggleFav(id){ 
+      const fav=getFav(); 
+      if(fav.includes(id)){ 
+        setFav(fav.filter(x=>x!==id)); 
+        alert('Removed from favorites'); 
+      } else { 
+        fav.push(id); 
+        setFav(fav); 
+        alert('Added to favorites'); 
+      } 
+    }
+    
+    $('#toggle-favorites').onclick = ()=>{ 
+      const fav=getFav(); 
+      if(fav.length===0) return alert('No favorites yet'); 
+      renderProducts('all'); 
+      const first = document.querySelector(`[data-id='${fav[0]}']`); 
+      if(first) first.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+
+    function getCart(){return JSON.parse(localStorage.getItem('cart')||'[]')}
+    function setCart(c){localStorage.setItem('cart',JSON.stringify(c)); updateCartUI() }
+    function addToCart(id){ 
+      const c=getCart(); 
+      const existing=c.find(i=>i.id===id); 
+      if(existing){ 
+        existing.qty++; 
+      } else { 
+        c.push({id,qty:1}); 
+      } 
+      setCart(c); 
+      alert('Added to cart'); 
+    }
+    
+    function updateCartUI(){ 
+      const c=getCart(); 
+      $('#cart-count').textContent = c.reduce((s,i)=>s+i.qty,0);
+      const items = $('#cart-items'); 
+      items.innerHTML=''; 
+      let total=0; 
+      c.forEach(ci=>{ 
+        const p=PRODUCTS.find(x=>x.id===ci.id); 
+        if(!p) return; 
+        total+=p.price*ci.qty; 
+        const row=document.createElement('div'); 
+        row.className='cart-item'; 
+        row.innerHTML=`
+          <img src="${p.imgs[0]}"/>
+          <div style="flex:1">
+            <div>${p.title}</div>
+            <div class="small-muted">$${p.price} × ${ci.qty}</div>
+          </div>
+          <div>
+            <button onclick="changeQty(${p.id},-1)" class="btn ghost">-</button>
+            <button onclick="changeQty(${p.id},1)" class="btn">+</button>
+          </div>
+        `; 
+        items.appendChild(row);
+      }); 
+      $('#cart-total').textContent = '$'+total.toFixed(2);
+    }
+    
+    function changeQty(id,delta){ 
+      const c=getCart(); 
+      const item=c.find(x=>x.id===id); 
+      if(!item) return; 
+      item.qty+=delta; 
+      if(item.qty<=0) c.splice(c.indexOf(item),1); 
+      setCart(c); 
+    }
+    
+    document.getElementById('open-cart').onclick = ()=>{ 
+      const drawer = $('#cart-drawer'); 
+      drawer.style.display = drawer.style.display==='none'?'block':'none'; 
+      updateCartUI(); 
+    }
+    
+    $('#cart-drawer .close-btn').onclick = () => {
+      $('#cart-drawer').style.display = 'none';
+    }
+
+    $('#checkout').onclick = ()=>{
+      const cart = getCart(); 
+      if(cart.length===0) return alert('Cart is empty');
+      const account = JSON.parse(localStorage.getItem('account')||'{}'); 
+      if(!account.name || !account.address) return alert('Please save your account name & address first');
+      const orders = JSON.parse(localStorage.getItem('orders')||'[]');
+      const order = {id:Date.now(),date:new Date().toLocaleString(),account,items:cart}; 
+      orders.push(order); 
+      localStorage.setItem('orders',JSON.stringify(orders)); 
+      localStorage.removeItem('cart'); 
+      setCart([]); 
+      alert('Order placed! Saved to Orders.'); 
+      renderOrders(); 
+      updateCartUI(); 
+      $('#cart-drawer').style.display='none'; 
+    }
+
+    const accountModal = $('#account-modal');
+    $('#open-account').onclick = ()=>{ 
+      const acc = JSON.parse(localStorage.getItem('account')||'{}'); 
+      $('#acc-name').value = acc.name||''; 
+      $('#acc-email').value = acc.email||''; 
+      $('#acc-address').value = acc.address||''; 
+      accountModal.classList.add('open'); 
+      renderOrders(); 
+    }
+    
+    accountModal.addEventListener('click', e=>{ 
+      if(e.target===accountModal || e.target.classList.contains('close-btn') || e.target.id === 'close-account') {
+        accountModal.classList.remove('open'); 
+      }
+    });
+    
+    $('#save-account').onclick = ()=>{ 
+      const a={
+        name:$('#acc-name').value.trim(),
+        email:$('#acc-email').value.trim(),
+        address:$('#acc-address').value.trim()
+      }; 
+      localStorage.setItem('account',JSON.stringify(a)); 
+      alert('Account saved'); 
+      renderOrders(); 
+    }
+    
+    function renderOrders(){ 
+      const orders = JSON.parse(localStorage.getItem('orders')||'[]'); 
+      const out = $('#orders-list'); 
+      out.innerHTML = orders.length? 
+        orders.map(o=>`
+          <div style="margin-top:6px">
+            <strong>Order #${o.id}</strong>
+            <div class="small-muted">${o.date} — ${o.items.length} items</div>
+          </div>
+        `).join('') : 
+        '<div class="small-muted">No orders yet</div>'; 
+    }
+
+    $('#share-btn').onclick = ()=>{ 
+      navigator.clipboard.writeText(location.href).then(()=>alert('Link copied')) 
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        $$('.modal.open').forEach(modal => {
+          modal.classList.remove('open');
+        });
+        $('#cart-drawer').style.display = 'none';
+      }
+    });
+
+    renderProducts(); 
+    setFav(getFav()); 
+    updateCartUI();
+
+    const ARTISTS = {
+      eshal: {
+        name: "Eshal Noor",
+        specialty: "Urdu Naskh Specialist",
+        bio: "With over 10 years of experience, Eshal specializes in traditional Urdu scripts with a modern touch. Her work has been featured in international calligraphy exhibitions and she has taught workshops across three continents.",
+        phone: "+1 (555) 123-4567",
+        email: "eshal@scratchynib.com",
+        avatar: "images/esh.png",
+        social: {
+          instagram: "#",
+          linkedin: "#",
+          twitter: "#"
+        },
+        skills: ["🖋️ Thuluth", "🪶 Naskh", "📖 Quranic Script"],
+        portfolio: [
+          "images/ep1.png",
+          "images/ep2.png",
+          "images/ep3.png",
+          "images/ep4.png"
+        ]
+      },
+      maria: {
+        name: "Maria Tahir",
+        specialty: "Modern English Brush Calligraphy",
+        bio: "Maria brings a contemporary flair to traditional techniques, creating vibrant, expressive pieces. Her innovative approach has won several design awards and her work is sought after by luxury brands worldwide.",
+        phone: "+1 (555) 234-5678",
+        email: "maria@scratchynib.com",
+        avatar: "images/mar.png",
+        social: {
+          instagram: "#",
+          linkedin: "#",
+          pinterest: "#"
+        },
+        skills: ["🎨 Modern Script", "🖌️ Brush Lettering", "🌈 Color Theory"],
+        portfolio: [
+          "images/mp1.png",
+          "images/mp2.png",
+          "images/mp3.png",
+          "images/mp4.png"
+        ]
+      },
+      wirsha: {
+        name: "Wirsha Akhtar",
+        specialty: "Arabic Thuluth & Diwani",
+        bio: "Trained in traditional Arabic calligraphy, Wirsha creates intricate pieces with historical accuracy. She studied under master calligraphers in Istanbul and brings centuries-old techniques to contemporary audiences.",
+        phone: "+1 (555) 345-6789",
+        email: "wirsha@scratchynib.com",
+        avatar: "images/wir.png",
+        social: {
+          instagram: "#",
+          linkedin: "#",
+          youtube: "#"
+        },
+        skills: ["🖋️ Thuluth", "📜 Diwani", "🕌 Islamic Art"],
+        portfolio: [
+          "images/wp1.png",
+          "images/wp2.png",
+          "images/wp3.png",
+          "images/wp4.png"
+        ]
+      },
+      aiman: {
+        name: "Aiman Shaikh",
+        specialty: "Gothic & Western Calligraphy",
+        bio: "Aiman specializes in Western scripts, bringing historical techniques to contemporary projects. Her expertise in Gothic and Copperplate scripts has made her a sought-after artist for formal invitations and certificates.",
+        phone: "+1 (555) 456-7890",
+        email: "aiman@scratchynib.com",
+        avatar: "images/aim.png",
+        social: {
+          instagram: "#",
+          linkedin: "#",
+          twitter: "#"
+        },
+        skills: ["🏰 Gothic", "✒️ Copperplate", "📜 Manuscript"],
+        portfolio: [
+          "images/ap1.png",
+          "images/ap2.png",
+          "images/ap3.png",
+          "images/ap4.png"
+        ]
+      },
+      hassan: {
+        name: "Hassan Ali",
+        specialty: "Digital Calligraphy & Logo Design",
+        bio: "Hassan bridges traditional calligraphy with digital media, creating versatile designs for modern applications. His work combines the elegance of hand-drawn lettering with the precision of digital tools.",
+        phone: "+1 (555) 567-8901",
+        email: "hassan@scratchynib.com",
+        avatar: "images/hass.png",
+        social: {
+          instagram: "#",
+          linkedin: "#",
+          dribbble: "#"
+        },
+        skills: ["💻 Digital", "🎨 Logo Design", "📱 Branding"],
+        portfolio: [
+          "images/hp1.png",
+          "images/hp2.png",
+          "images/hp3.png",
+          "images/hp4.png"
+        ]
+      },
+      abdullah: {
+        name: "Abdullah Farooq",
+        specialty: "Kufic & Geometric Calligraphy",
+        bio: "Abdullah specializes in the ancient Kufic script and creates stunning geometric calligraphy compositions. His mathematical precision and artistic vision result in breathtaking symmetrical designs.",
+        phone: "+1 (555) 678-9012",
+        email: "abdullah@scratchynib.com",
+        avatar: "images/abd.png",
+        social: {
+          instagram: "#",
+          linkedin: "#",
+          youtube: "#"
+        },
+        skills: ["🔷 Kufic", "📐 Geometric", "⚖️ Symmetry"],
+        portfolio: [
+          "images/abp1.png",
+          "images/abp2.png",
+          "images/abp3.png",
+          "images/abp4.png"
+        ]
+      }
+    };
+
+    function openProfileModal(artistId) {
+      const artist = ARTISTS[artistId];
+      if (!artist) return;
+      
+      const modal = document.getElementById('profile-modal');
+      const content = document.getElementById('profile-content');
+      
+      const portfolioItems = artist.portfolio.map(img => `
+        <div class="portfolio-item">
+          <img src="${img}" alt="${artist.name} Portfolio">
+        </div>
+      `).join('');
+      
+      const skills = artist.skills.map(skill => `
+        <span class="skill-tag">${skill}</span>
+      `).join('');
+      
+      content.innerHTML = `
+        <div class="profile-header">
+          <div class="profile-avatar">
+            <img src="${artist.avatar}" alt="${artist.name}">
+          </div>
+          <div class="profile-info">
+            <h2>${artist.name}</h2>
+            <p class="profile-specialty">${artist.specialty}</p>
+            <p class="profile-bio">${artist.bio}</p>
+            <div class="profile-contact">
+              <p><i class="fas fa-phone"></i> ${artist.phone}</p>
+              <p><i class="fas fa-envelope"></i> ${artist.email}</p>
+            </div>
+            <div class="profile-social">
+              ${artist.social.instagram ? `<a href="${artist.social.instagram}"><i class="fab fa-instagram"></i></a>` : ''}
+              ${artist.social.linkedin ? `<a href="${artist.social.linkedin}"><i class="fa-brands fa-linkedin-in"></i></a>` : ''}
+              ${artist.social.twitter ? `<a href="${artist.social.twitter}"><i class="fab fa-twitter"></i></a>` : ''}
+              ${artist.social.pinterest ? `<a href="${artist.social.pinterest}"><i class="fab fa-pinterest"></i></a>` : ''}
+              ${artist.social.youtube ? `<a href="${artist.social.youtube}"><i class="fab fa-youtube"></i></a>` : ''}
+              ${artist.social.dribbble ? `<a href="${artist.social.dribbble}"><i class="fab fa-dribbble"></i></a>` : ''}
+            </div>
+          </div>
+        </div>
+        
+        <div class="profile-skills">
+          <h3>Specialties</h3>
+          <div class="skill-tags">
+            ${skills}
+          </div>
+        </div>
+        
+        <div class="profile-portfolio">
+          <h3>Portfolio</h3>
+          <div class="portfolio-grid">
+            ${portfolioItems}
+          </div>
+        </div>
+      `;
+      
+      modal.classList.add('open');
+    }
+
+    function closeProfileModal() {
+      const modal = document.getElementById('profile-modal');
+      modal.classList.remove('open');
+    }
+
+    document.getElementById('profile-modal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeProfileModal();
+      }
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeProfileModal();
+      }
+    });
+
+    document.getElementById('searchInput').addEventListener('keyup', function(e) {
+      if (e.key === 'Enter') {
+        const searchTerm = this.value.trim();
+        if (searchTerm) {
+          alert(`Searching for: ${searchTerm}`);
+        }
+      }
+    });
+  </script>
+</body>
+</html>

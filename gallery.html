@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scratchy Nib Gallery | Calligraphy Art</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@400;700&family=Parisienne&family=Allura&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #bd8740;
+            --secondary: #1F2841;
+            --background: #EDF2F8;
+            --accent: #8B4513;
+            --light: #FFFFFF;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--background);
+            color: var(--secondary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+ ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--background);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+       .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 30px;
+      background-color: #ffffff; 
+      border-bottom: 1px solid #ddd;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      min-height: 50px;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+      font-family: 'Great Vibes', cursive; 
+      color: #8B4513;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .logo i {
+      font-size: 1.8rem;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+    }
+
+    .nav-links li {
+      margin: 0 15px;
+      position: relative;
+    }
+
+    .nav-links li a {
+      text-decoration: none;
+      color: #001b3a; 
+      font-weight: 500;
+      position: relative;
+      padding: 8px 0;
+      transition: color 0.3s;
+      font-size: 1rem;
+    }
+
+    .nav-links li a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: #8B4513;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links li a:hover::after {
+      width: 100%; 
+    }
+
+    .nav-links li a:hover {
+      color: #8B4513;
+    }
+
+    .search-box {
+      background: #f5f5f5;
+      border-radius: 25px;
+      padding: 8px 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .search-box:hover {
+      background: #eeeeee;
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      padding: 5px 10px;
+      border-radius: 20px;
+      background: transparent;
+      width: 180px;
+      color: #001b3a;
+      font-size: 0.9rem;
+    }
+
+    .search-box i {
+      color: #666;
+      font-size: 0.9rem;
+    }
+        .hero {
+            background: linear-gradient(rgba(31, 40, 65, 0.85), rgba(31, 40, 65, 0.9)), 
+                        repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(189, 135, 64, 0.05) 10px, rgba(189, 135, 64, 0.05) 20px);
+            color: var(--light);
+            padding: 8rem 0 6rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M0,0 L100,100 M100,0 L0,100" stroke="%23bd8740" stroke-width="0.3" opacity="0.1"/></svg>');
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero h1::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--primary), transparent);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--light);
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(189, 135, 64, 0.3);
+        }
+
+        .btn:hover {
+            background-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(139, 69, 19, 0.4);
+        }
+
+        .gallery-section {
+            padding: 6rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: var(--primary);
+            display: inline-block;
+            position: relative;
+        }
+
+        .section-title h2::before, .section-title h2::after {
+            content: "✒";
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            color: var(--accent);
+            opacity: 0.7;
+        }
+
+        .section-title h2::before {
+            left: -50px;
+        }
+
+        .section-title h2::after {
+            right: -50px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+            gap: 15px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--secondary);
+            padding: 0.7rem 2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary);
+            color: var(--light);
+            box-shadow: 0 4px 10px var(--shadow);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px var(--shadow);
+            transition: all 0.4s;
+            background-color: var(--light);
+            height: 380px;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 0.6s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s;
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.08);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(31, 40, 65, 0.95));
+            padding: 25px;
+            color: var(--light);
+            transform: translateY(100%);
+            transition: transform 0.4s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-title {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .gallery-category {
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .gallery-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.3s;
+        }
+
+        .gallery-item:hover .gallery-icon {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+      /* About Section - Fixed Layout */
+    .about-section {
+        background: linear-gradient(135deg, var(--secondary) 0%, #2a3655 100%);
+        color: var(--light);
+        padding: 6rem 0;
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 1cm;
+    }
+
+    .about-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M0,50 Q50,30 100,50 Q50,70 0,50" fill="none" stroke="%23bd8740" stroke-width="0.5" opacity="0.1"/></svg>');
+        pointer-events: none;
+    }
+
+    .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .about-text {
+        padding-right: 2rem;
+    }
+
+    .about-text h2 {
+        font-family: 'Great Vibes', cursive;
+        font-size: 3.5rem;
+        color: var(--primary);
+        margin-bottom: 2rem;
+        line-height: 1.2;
+        position: relative;
+        display: block;
+        width: 100%;
+        text-align: left;
+    }
+
+    .about-text h2::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 100px;
+        height: 3px;
+        background: linear-gradient(to right, var(--primary), transparent);
+        border-radius: 2px;
+    }
+
+    .about-text p {
+        margin-bottom: 1.5rem;
+        font-weight: 300;
+        font-size: 1.1rem;
+        line-height: 1.8;
+        text-align: left;
+        width: 100%;
+    }
+
+    .art-features {
+        margin: 2rem 0;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        width: 100%;
+    }
+
+    .feature {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.8rem 0;
+        width: 100%;
+    }
+
+    .feature i {
+        color: var(--primary);
+        font-size: 1.2rem;
+        width: 30px;
+        text-align: center;
+        flex-shrink: 0;
+    }
+
+    .feature span {
+        font-weight: 400;
+        font-size: 1rem;
+        text-align: left;
+    }
+
+    .about-image {
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        transform: rotate(-2deg);
+        transition: transform 0.4s;
+        height: 500px;
+        background: linear-gradient(45deg, var(--light) 0%, var(--background) 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .about-image:hover {
+        transform: rotate(0deg) scale(1.02);
+    }
+
+    .about-image::before {
+        content: "";
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        border: 2px solid var(--primary);
+        border-radius: 8px;
+        pointer-events: none;
+    }
+
+    .calligraphy-demo {
+        text-align: center;
+        padding: 2rem;
+        position: relative;
+        z-index: 2;
+        width: 100%;
+    }
+
+    .urdu-text {
+        font-family: 'Segoe UI', sans-serif;
+        font-size: 4rem;
+        color: var(--secondary);
+        margin-bottom: 1rem;
+        font-weight: bold;
+        display: block;
+        width: 100%;
+    }
+
+    .english-text {
+        font-family: 'Great Vibes', cursive;
+        font-size: 3.5rem;
+        color: var(--accent);
+        margin-bottom: 0.5rem;
+        display: block;
+        width: 100%;
+    }
+
+    .sub-text {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.2rem;
+        color: var(--secondary);
+        font-weight: 300;
+        font-style: italic;
+        display: block;
+        width: 100%;
+    }
+
+    .floating-elements {
+        display: none;
+    }
+  @media (max-width: 992px) {
+      .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+        min-height: auto;
+      }
+      
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      .nav-links li {
+        margin: 5px 10px;
+      }
+      
+      .search-box {
+        margin-top: 10px;
+      }
+      
+    
+      
+     
+    }
+      @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 3rem;
+      }
+      
+      .section-title h2 {
+        font-size: 2.5rem;
+      }
+      
+      .footer-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      
+      .footer-section {
+        text-align: center;
+      }
+      
+      .footer-section h3::after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      
+      .social-links {
+        justify-content: center;
+      }
+      
+      .footer-bottom {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 1024px) {
+        .about-content {
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+        
+        .about-text {
+            padding-right: 0;
+            text-align: center;
+        }
+        
+        .about-text h2::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .about-text p, .feature span {
+            text-align: center;
+        }
+        
+        .feature {
+            justify-content: center;
+        }
+        
+        .about-image {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .about-section {
+            background: var(--secondary);
+        }
+        
+        .about-text h2 {
+            font-size: 3rem;
+        }
+        
+        .urdu-text {
+            font-size: 3rem;
+        }
+        
+        .english-text {
+            font-size: 2.8rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .about-text h2 {
+            font-size: 2.5rem;
+        }
+        
+        .art-features {
+            gap: 0.5rem;
+        }
+        
+        .feature {
+            padding: 0.5rem 0;
+        }
+        
+        .urdu-text {
+            font-size: 2.5rem;
+        }
+        
+        .english-text {
+            font-size: 2.2rem;
+        }
+        
+        .sub-text {
+            font-size: 1rem;
+        }
+    }
+
+    .lightbox {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.95);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .lightbox.active {
+        opacity: 1;
+    }
+
+    .lightbox-container {
+        position: relative;
+        max-width: 90%;
+        max-height: 90%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .lightbox-content {
+        max-width: 100%;
+        max-height: 80vh;
+        border-radius: 8px;
+        box-shadow: 0 0 30px rgba(189, 135, 64, 0.5);
+        transform: scale(0.8);
+        transition: transform 0.3s ease;
+    }
+
+    .lightbox.active .lightbox-content {
+        transform: scale(1);
+    }
+
+    .lightbox-close {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        color: var(--light);
+        font-size: 2.5rem;
+        cursor: pointer;
+        transition: color 0.3s;
+        z-index: 1001;
+        background: rgba(0, 0, 0, 0.5);
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .lightbox-close:hover {
+        color: var(--primary);
+        background: rgba(189, 135, 64, 0.3);
+    }
+
+    .lightbox-caption {
+        color: var(--light);
+        text-align: center;
+        margin-top: 1rem;
+        font-size: 1.2rem;
+        padding: 0.5rem 1rem;
+        background: rgba(0, 0, 0, 0.7);
+        border-radius: 4px;
+    }
+        footer {
+            background: linear-gradient(135deg, var(--secondary) 0%, #2a3655 100%);
+            color: var(--light);
+            padding: 4rem 5% 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="%23bd8740" opacity="0.05"/></svg>');
+            background-size: cover;
+            z-index: 0;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-section h3 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 1px;
+        }
+
+        .footer-section p {
+            margin-bottom: 1.5rem;
+            opacity: 0.8;
+            line-height: 1.7;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            opacity: 0.8;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            opacity: 1;
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            margin-right: 10px;
+            font-size: 0.9rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .contact-info {
+            list-style: none;
+        }
+
+        .contact-info li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .contact-info i {
+            color: var(--primary);
+            margin-right: 12px;
+            font-size: 1.1rem;
+            margin-top: 3px;
+        }
+
+        .contact-info span {
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(189, 135, 64, 0.3);
+        }
+
+        .newsletter-form {
+            display: flex;
+            margin-top: 1.5rem;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            outline: none;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .newsletter-form input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .newsletter-form button {
+            padding: 0 1.2rem;
+            background: var(--primary);
+            color: var(--light);
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-form button:hover {
+            background: #a87636;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-bottom p {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-bottom-links a {
+            color: var(--light);
+            text-decoration: none;
+            opacity: 0.7;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer-bottom-links a:hover {
+            opacity: 1;
+            color: var(--primary);
+        }
+
+        @media (max-width: 1024px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+          
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 4rem;
+            }
+            
+            .section-title h2 {
+                font-size: 3rem;
+            }
+            
+            .section-title h2::before, .section-title h2::after {
+                display: none;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-section {
+                background: var(--secondary);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 6rem 0 4rem;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+            
+            .filter-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .filter-btn {
+                width: 200px;
+            }
+        }
+
+        .hero {
+            animation: heroZoom 10s ease-in-out infinite;
+        }
+
+        @keyframes heroZoom {
+            0%, 100% {
+                background-size: 100%;
+            }
+            50% {
+                background-size: 110%;
+            }
+        }
+
+        .hero h1,
+        .hero p,
+        .hero .btn {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .hero p {
+            animation-delay: 0.2s;
+        }
+
+        .hero .btn {
+            animation-delay: 0.4s;
+        }
+
+        .filter-btn {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .filter-btn.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gallery-item {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .gallery-item.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .about-text,
+        .about-image {
+            opacity: 0;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .about-text {
+            transform: translateX(-30px);
+        }
+
+        .about-image {
+            transform: translateX(30px) rotate(-2deg);
+        }
+
+        .about-text.in-view,
+        .about-image.in-view {
+            opacity: 1;
+            transform: translateX(0) rotate(0deg);
+        }
+
+        .footer-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .footer-section.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .social-links a {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: var(--light);
+            transition: left 0.3s ease;
+        }
+
+        .social-links a:hover::after {
+            left: 0;
+        }
+
+        .lightbox.active .lightbox-content {
+            animation: popIn 0.5s ease forwards;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            60% {
+                transform: scale(1.05);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<header>
+    <nav class="navbar">
+    <div class="logo">
+      <i class="fas fa-pen-nib"></i> Scratchy Nib
+    </div>
+    <ul class="nav-links">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="feature.html" class="active">Features</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="Search...">
+    </div>
+  </nav>
+</header>
+<body>
+    <section class="hero">
+        <div class="container">
+            <h1>Scratchy Nib</h1>
+            <p>Where the elegance of Urdu script meets the grace of English calligraphy in a symphony of ink and paper</p>
+            <a href="#gallery" class="btn">Explore the Art</a>
+        </div>
+    </section>
+
+    <section class="gallery-section" id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>Gallery</h2>
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Works</button>
+                <button class="filter-btn" data-filter="urdu">Urdu Calligraphy</button>
+                <button class="filter-btn" data-filter="english">English Calligraphy</button>
+                <button class="filter-btn" data-filter="mixed">Mixed Media</button>
+            </div>
+            <div class="gallery-grid">
+            </div>
+        </div>
+    </section>
+
+<section class="about-section">
+    <div class="container">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>The Art of Beautiful Writing</h2>
+                <p>At Scratchy Nib, we believe calligraphy is more than just beautiful handwriting—it's a meditative practice where ink becomes poetry and every stroke tells a story. Our artists masterfully blend the flowing elegance of Urdu Nastaliq with the structured grace of English scripts.</p>
+                <p>Each artwork begins with the intimate scratch of nib on paper, transforming simple words into visual symphonies that celebrate cultural harmony and artistic expression.</p>
+                
+                <div class="art-features">
+                    <div class="feature">
+                        <i class="fas fa-pen-nib"></i>
+                        <span>Handcrafted with premium tools</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-palette"></i>
+                        <span>Traditional & modern techniques</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-globe-asia"></i>
+                        <span>Cultural fusion artistry</span>
+                    </div>
+                </div>
+                
+                <a href="#" class="btn" style="margin-top: 1.5rem;">Discover Our Process</a>
+            </div>
+            <div class="about-image">
+                <div class="calligraphy-demo">
+                    <div class="urdu-text">خطاطی</div>
+                    <div class="english-text">Calligraphy</div>
+                    <div class="sub-text">Where East meets West</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightbox-close">&times;</span>
+        <div class="lightbox-container">
+            <img class="lightbox-content" id="lightbox-img">
+            <div class="lightbox-caption" id="lightbox-caption"></div>
+        </div>
+    </div>
+
+    <footer>
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>Scratchy Nib</h3>
+        <p>Where English and Urdu calligraphy merge to create beautiful works of art. Explore the elegance of handwritten scripts.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-pinterest"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="home.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="about.html"><i class="fas fa-chevron-right"></i> About</a></li>
+          <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Gallery</a></li>
+          <li><a href="feature.html"><i class="fas fa-chevron-right"></i> Features</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Contact</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Services</h3>
+        <ul class="footer-links">
+          <li><a href="#"><i class="fas fa-pen-nib"></i> Custom Calligraphy</a></li>
+          <li><a href="#"><i class="fas fa-chalkboard-teacher"></i> Workshop Instruction</a></li>
+          <li><a href="#"><i class="fas fa-laptop"></i> Digital Calligraphy</a></li>
+          <li><a href="#"><i class="fas fa-palette"></i> Commissioned Art</a></li>
+          <li><a href="#"><i class="fas fa-language"></i> Urdu Calligraphy</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <ul class="contact-info">
+          <li>
+            <i class="fas fa-map-marker-alt"></i>
+            <span>123 Calligraphy Lane, Art District<br>Creative City, CC 10101</span>
+          </li>
+          <li>
+            <i class="fas fa-phone"></i>
+            <span>+1 (555) 123-4567</span>
+          </li>
+          <li>
+            <i class="fas fa-envelope"></i>
+            <span>info@scratchynib.com</span>
+          </li>
+        </ul>
+        
+        <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem; font-size: 1.1rem;">Newsletter</h4>
+        <p style="font-size: 0.9rem; margin-bottom: 1rem;">Subscribe for updates and calligraphy tips</p>
+        <form class="newsletter-form">
+          <input type="email" placeholder="Your email address" required>
+          <button type="submit"><i class="fas fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2023 Scratchy Nib | Eng-Urdu Calligraphy. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+    <script>
+        const galleryItems = [
+            {
+                id: 1,
+                title: "Bismillah Calligraphy",
+                category: "urdu",
+                image: "images/bis.jpg"
+            },
+            {
+                id: 2,
+                title: "Copperplate Elegance",
+                category: "english",
+                image: "images/col.jpg"
+            },
+            {
+                id: 3,
+                title: "Harmony of Scripts",
+                category: "mixed",
+                image: "images/har.jpg"
+            },
+            {
+                id: 4,
+                title: "Nastaliq Masterpiece",
+                category: "urdu",
+                image: "images/Nastaliq.jpg"
+            },
+            {
+                id: 5,
+                title: "Spencerian Flourish",
+                category: "english",
+                image: "images/flo.jpg" 
+            },
+            {
+                id: 6,
+                title: "Cultural Fusion",
+                category: "mixed",
+                image: "images/cul.jpg"  
+            },
+            {
+                id: 7,
+                title: "Arabic Poetry",
+                category: "urdu",
+                image: "images/ara.png"
+            },
+            {
+                id: 8,
+                title: "Gothic Majesty",
+                category: "english",
+                image: "images/goth.jpg"
+            },
+            {
+                id: 9,
+                title: "Script Harmony",
+                category: "mixed",
+                image: "images/Script.jpg"
+            },
+            {
+                id: 10,
+                title: "Modern Script",
+                category: "english",
+                image: "images/modern.jpg"
+            },
+            {
+                id: 11,
+                title: "Digital Script",
+                category: "urdu",
+                image: "images/digi.jpg"
+            },
+            {
+                id: 12,
+                title: "Islamic Script",
+                category: "mixed",
+                image: "images/isla.jpg"
+            }
+        ];
+
+        function openLightbox(imageSrc, title) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            
+            lightboxImg.style.transform = 'scale(1)';
+            lightboxImg.style.opacity = '1';
+            
+            lightboxImg.src = imageSrc;
+            lightboxImg.alt = title;
+            lightboxCaption.textContent = title;
+            lightbox.style.display = 'flex';
+            lightbox.classList.add('active');
+            
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            
+            setTimeout(() => {
+                lightbox.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }, 300);
+        }
+
+        function renderGallery(items) {
+            const galleryGrid = document.querySelector('.gallery-grid');
+            galleryGrid.innerHTML = '';
+            
+            items.forEach((item, index) => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                galleryItem.setAttribute('data-category', item.category);
+                
+                galleryItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.title}" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">${item.title}</h3>
+                        <p class="gallery-category">${item.category.charAt(0).toUpperCase() + item.category.slice(1)}</p>
+                    </div>
+                    <div class="gallery-icon">
+                        <i class="fas fa-expand"></i>
+                    </div>
+                `;
+                
+                galleryItem.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    openLightbox(item.image, item.title);
+                });
+                
+                galleryGrid.appendChild(galleryItem);
+            });
+        }
+
+document.addEventListener('DOMContentLoaded', function() {
+    renderGallery(galleryItems);
+    
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    
+    if (filterButtons.length === 0) {
+        console.error('No filter buttons found. Check if .filter-btn elements exist in the DOM.');
+        return;
+    }
+
+    filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const allFilterButtons = document.querySelectorAll('.filter-btn');
+            
+            allFilterButtons.forEach(btn => btn.classList.remove('active'));
+            
+            this.classList.add('active');
+            
+            const filter = this.getAttribute('data-filter');
+            
+            if (filter === 'all') {
+                renderGallery(galleryItems);
+            } else {
+                const filteredItems = galleryItems.filter(item => item.category === filter);
+                renderGallery(filteredItems);
+            }
+
+            const galleryItemsElements = document.querySelectorAll('.gallery-item');
+            galleryObserver.observeItems(galleryItemsElements);
+        });
+    });
+    
+    document.getElementById('lightbox-close').addEventListener('click', function(e) {
+        e.stopPropagation();
+        closeLightbox();
+    });
+
+    document.getElementById('lightbox').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeLightbox();
+        }
+    });
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeLightbox();
+        }
+    });
+
+    document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const email = this.querySelector('input').value;
+        alert(`Thank you for subscribing with: ${email}`);
+        this.reset();
+    });
+
+    const galleryObserver = {
+        observer: new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                    this.unobserve(entry.target); // Stop observing once animated
+                }
+            });
+        }, { threshold: 0.2 }),
+
+        observeItems: function(items) {
+            items.forEach(item => {
+                item.classList.remove('in-view'); // Reset animation for filtered items
+                this.observer.observe(item);
+            });
+        }
+    };
+
+    const initialGalleryItems = document.querySelectorAll('.gallery-item');
+    galleryObserver.observeItems(initialGalleryItems);
+
+    const filterButtonsForAnimation = document.querySelectorAll('.filter-btn');
+    const filterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                filterObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.3 });
+
+    filterButtonsForAnimation.forEach(btn => filterObserver.observe(btn));
+
+    const aboutText = document.querySelector('.about-text');
+    const aboutImage = document.querySelector('.about-image');
+    const aboutObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                aboutObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.2 });
+
+    aboutObserver.observe(aboutText);
+    aboutObserver.observe(aboutImage);
+
+    const footerSections = document.querySelectorAll('.footer-section');
+    const footerObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                footerObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.2 });
+
+    footerSections.forEach(section => footerObserver.observe(section));
+});
+    </script>
+</body>
+</html>
